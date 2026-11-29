@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
 		posts.map((post) => (
 			<li class="post-row">
 				<a href={`${base}/blog/${post.id}/`}>
-					<span class="post-title" transition:name={`blog-title-${post.id}`}>
+					<span class="post-title" style={`view-transition-name: blog-title-${post.id}`}>
 						{post.data.title}
 					</span>
 					<span class="post-date">

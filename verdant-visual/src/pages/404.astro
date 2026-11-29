@@ -1,0 +1,57 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Page not found | ${SITE_TITLE}`} description="This page does not exist." />
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<Header />
+		<main id="main" transition:animate="fade">
+			<p class="code label">404</p>
+			<h1>This page took a coffee break</h1>
+			<p class="lead">The link may be old, or the page has moved. Try one of these instead:</p>
+			<nav class="links" aria-label="Suggestions">
+				<a href={`${base}/`}>Home <span class="arrow" aria-hidden="true">→</span></a>
+				<a href={`${base}/blog`}>All posts <span class="arrow" aria-hidden="true">→</span></a>
+			</nav>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.code {
+		margin-bottom: 1rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.code::before {
+		content: '';
+		display: inline-block;
+		width: 0.5rem;
+		height: 0.5rem;
+		margin-right: 0.5rem;
+		background: var(--accent);
+	}
+	.lead {
+		max-width: 32rem;
+	}
+	.links {
+		display: flex;
+		gap: 1.5rem;
+	}
+	.links a {
+		color: var(--fg);
+	}
+	.links a:hover {
+		color: var(--accent);
+	}
+</style>
