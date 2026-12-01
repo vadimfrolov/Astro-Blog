@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
+import { SITE_TITLE } from '../consts';
+
+const base = import.meta.env.BASE_URL;
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Page not found | ${SITE_TITLE}`} description="This page could not be found." />
+		<meta name="robots" content="noindex" />
+	</head>
+	<body>
+		<Header />
+		<main id="main" transition:animate="fade">
+			<header class="page-header">
+				<p class="label code">404</p>
+				<h1>This page wandered off</h1>
+				<p>
+					The link may be outdated, or the page was moved.
+					<a href={`${base}/`}>Go home <span class="arrow" aria-hidden="true">→</span></a>
+				</p>
+			</header>
+			<section aria-labelledby="recent-title">
+				<h2 id="recent-title" class="label">Recent posts</h2>
+				<PostList posts={posts} />
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.page-header {
+		margin-bottom: 3.5rem;
+	}
+	.code {
+		margin-bottom: 0.75rem;
+		color: var(--accent);
+		font-variant-numeric: tabular-nums;
+	}
+	.page-header h1 {
+		margin-bottom: 0.5rem;
+	}
+	.page-header p:last-child {
+		margin: 0;
+		color: var(--muted);
+	}
+	.page-header a {
+		color: var(--fg);
+		white-space: nowrap;
+	}
+	section .label {
+		margin-bottom: 0.75rem;
+	}
+</style>
