@@ -19,11 +19,13 @@ type PostLink = { id: string; title: string };
 type Props = { post: CollectionEntry<'blog'>; newer?: PostLink; older?: PostLink };
 
 const { post, newer, older } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+// Sections for the margin table of contents (the in-article "Table of Contents" heading itself is skipped)
+const toc = headings.filter((h) => h.depth === 2 && h.slug !== 'table-of-contents');
 const wordCount = post.body?.trim().split(/\s+/).length ?? 0;
 const readingTime = Math.max(1, Math.round(wordCount / 220));
 ---
 
-<BlogPost {...post.data} postId={post.id} readingTime={readingTime} newer={newer} older={older}>
+<BlogPost {...post.data} postId={post.id} readingTime={readingTime} toc={toc} newer={newer} older={older}>
 	<Content />
 </BlogPost>

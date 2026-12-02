@@ -24,7 +24,7 @@ experimental: {
 ## 🎨 **Existing Features (Already Working)**
 
 ### 3. **View Transitions** 
-- ✅ Smooth page transitions between routes
+- ✅ Native cross-document view transitions (no client router JS)
 - ✅ Animated navigation with fade effects
 - ✅ Post titles morph from the post list into the article heading
 
@@ -38,7 +38,8 @@ experimental: {
 - ✅ WebP format by default
 - ✅ Lazy loading and responsive images
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
-- ✅ Links are prefetched as they scroll into view
+- ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
+- ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q75
 
 ## 🚀 **Future Enhancements You Could Add**
 
@@ -68,7 +69,10 @@ experimental: {
 - ✅ Section headings show a `#` anchor on hover
 - ✅ Code blocks get a copy button
 - ✅ Posts show reading time and link to the newer and older post
-- ✅ Dark mode follows the system setting, including dark code highlighting
+- ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
+- ✅ Post lists show each post's description
+- ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
+- ✅ RSS feed at /rss.xml, linked from the footer and the page head
 
 ## 📱 **Mobile Experience**
 - ✅ Responsive design across all components

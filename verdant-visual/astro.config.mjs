@@ -9,10 +9,11 @@ export default defineConfig({
 	site: 'https://vadimfrolov.github.io',
 	base: '/Astro-Blog',
 	integrations: [mdx(), sitemap()],
-	// Prefetch links as they scroll into view so navigation feels instant
+	// Prefetch on hover/focus: navigation still feels instant on desktop,
+	// while phones no longer download every page that scrolls past.
 	prefetch: {
 		prefetchAll: true,
-		defaultStrategy: 'viewport',
+		defaultStrategy: 'hover',
 	},
 	// Keep HTML-aware whitespace handling (Astro 7 defaults to 'jsx')
 	compressHTML: true,
