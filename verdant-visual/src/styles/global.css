@@ -25,12 +25,16 @@
 
 	--code-bg: #fff;
 	--code-fg: #24292e;
+	/* Outline for near-black tiles (logo, About banner) so they don't melt into a dark page */
+	--ring-on-dark: transparent;
 	color-scheme: light dark;
 }
 
-/* Dark palette: same structure, inverted neutrals, a slightly brighter accent for contrast */
+/* Dark palette: same structure, inverted neutrals, a slightly brighter accent for contrast.
+   It follows the system setting unless the reader picked a theme with the header toggle
+   (stored as data-theme on <html>), so the same tokens are declared for both cases. */
 @media (prefers-color-scheme: dark) {
-	:root {
+	:root:not([data-theme="light"]) {
 		--bg: #0f0f11;
 		--bg-soft: #1c1c20;
 		--fg: #f4f4f5;
@@ -41,15 +45,40 @@
 		--accent: #4fb0dc;
 		--code-bg: #16161a;
 		--code-fg: #e1e4e8;
+		--ring-on-dark: var(--line-strong);
 	}
 	/* Shiki renders both themes; switch to the dark token colours */
-	.astro-code,
-	.astro-code span {
+	:root:not([data-theme="light"]) .astro-code,
+	:root:not([data-theme="light"]) .astro-code span {
 		color: var(--shiki-dark) !important;
 	}
-	.astro-code {
+	:root:not([data-theme="light"]) .astro-code {
 		background-color: var(--code-bg) !important;
 	}
+}
+:root[data-theme="dark"] {
+	--bg: #0f0f11;
+	--bg-soft: #1c1c20;
+	--fg: #f4f4f5;
+	--text: #d4d4d8;
+	--muted: #a1a1aa;
+	--line: #27272a;
+	--line-strong: #3f3f46;
+	--accent: #4fb0dc;
+	--code-bg: #16161a;
+	--code-fg: #e1e4e8;
+	--ring-on-dark: var(--line-strong);
+	color-scheme: dark;
+}
+:root[data-theme="dark"] .astro-code,
+:root[data-theme="dark"] .astro-code span {
+	color: var(--shiki-dark) !important;
+}
+:root[data-theme="dark"] .astro-code {
+	background-color: var(--code-bg) !important;
+}
+:root[data-theme="light"] {
+	color-scheme: light;
 }
 
 /* Atkinson Hyperlegible (SIL OFL 1.1), WOFF2 split into subsets: latin-ext only downloads when a page uses it.
@@ -91,6 +120,21 @@
 *::before,
 *::after {
 	box-sizing: border-box;
+}
+
+/* Native cross-page transitions: a short cross-fade, and post titles morph from the list
+   into the article heading (via transition:name). Browsers without support just navigate. */
+@view-transition {
+	navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+	@view-transition {
+		navigation: none;
+	}
 }
 
 html {

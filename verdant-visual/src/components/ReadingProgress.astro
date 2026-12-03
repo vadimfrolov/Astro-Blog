@@ -28,7 +28,7 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
-  document.addEventListener('astro:page-load', updateReadingProgress);
+  updateReadingProgress();
 </script>
 
 <style>

@@ -17,8 +17,11 @@ const base = import.meta.env.BASE_URL;
 		posts.map((post) => (
 			<li class="post-row">
 				<a href={`${base}/blog/${post.id}/`}>
-					<span class="post-title" transition:name={`blog-title-${post.id}`}>
-						{post.data.title}
+					<span class="post-text">
+						<span class="post-title" transition:name={`blog-title-${post.id}`}>
+							{post.data.title}
+						</span>
+						<span class="post-desc">{post.data.description}</span>
 					</span>
 					<span class="post-date">
 						<FormattedDate date={post.data.pubDate} withYear={withYear} />
@@ -56,8 +59,27 @@ const base = import.meta.env.BASE_URL;
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 1.5rem;
-		padding: 0.875rem 0;
+		padding: 1rem 0;
 		color: var(--fg);
+	}
+	.post-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+	.post-title {
+		line-height: 1.45;
+	}
+	.post-desc {
+		display: -webkit-box;
+		overflow: hidden;
+		color: var(--muted);
+		font-size: 0.875rem;
+		line-height: 1.5;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
 	}
 	.post-date {
 		flex: none;
