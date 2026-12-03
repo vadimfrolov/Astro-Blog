@@ -8,16 +8,36 @@ import Header from "../components/Header.astro";
 import ReadingProgress from "../components/ReadingProgress.astro";
 
 type PostLink = { id: string; title: string };
+type TocItem = { slug: string; text: string };
 
 type Props = CollectionEntry<"blog">["data"] & {
   postId?: string;
   readingTime?: number;
+  toc?: TocItem[];
   newer?: PostLink;
   older?: PostLink;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, postId, readingTime, newer, older } =
-  Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  postId,
+  readingTime,
+  toc = [],
+  newer,
+  older,
+} = Astro.props;
+// Retina covers only when the source has the pixels; otherwise use what it has rather than upscale.
+const COVER_WIDTH = 680;
+const coverDensities = heroImage
+  ? [1, Math.min(2, Math.floor((heroImage.width / COVER_WIDTH) * 100) / 100)].filter(
+      (d, i, all) => all.indexOf(d) === i
+    )
+  : [1];
+const showToc = toc.length >= 3;
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -58,16 +78,32 @@ const base = import.meta.env.BASE_URL;
             <Image
               class="cover"
               src={heroImage}
-              width={680}
-              height={340}
-              densities={[1, 2]}
+              width={COVER_WIDTH}
+              height={COVER_WIDTH / 2}
+              densities={coverDensities}
               alt=""
               loading="eager"
               fetchpriority="high"
             />
           )
         }
-        <div class="prose">
+        {
+          showToc && (
+            <nav class="toc" aria-label="On this page">
+              <div class="toc-inner">
+                <p class="toc-label">On this page</p>
+                <ol>
+                  {toc.map((item) => (
+                    <li>
+                      <a href={`#${item.slug}`}>{item.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </nav>
+          )
+        }
+        <div class:list={["prose", { "has-toc": showToc }]}>
           <slot />
         </div>
         {
@@ -136,7 +172,46 @@ const base = import.meta.env.BASE_URL;
     });
   }
 
-  document.addEventListener("astro:page-load", enhanceArticle);
+  enhanceArticle();
+
+  // Highlight the section being read in the margin table of contents.
+  function trackToc() {
+    const links = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>(".toc a")].map((a) => [
+        decodeURIComponent(a.hash.slice(1)),
+        a,
+      ])
+    );
+    if (!links.size) return;
+    const headings = [...links.keys()]
+      .map((id) => document.getElementById(id))
+      .filter((h): h is HTMLElement => h !== null);
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      // The current section is the last heading that has scrolled past the top third of the screen
+      const line = window.innerHeight / 3;
+      let current: HTMLElement | undefined;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= line) current = h;
+        else break;
+      }
+      links.forEach((a, id) => {
+        if (id === current?.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+  trackToc();
 </script>
 
 <style>
@@ -184,6 +259,66 @@ const base = import.meta.env.BASE_URL;
     aspect-ratio: 2 / 1;
     object-fit: cover;
     margin-bottom: 2.75rem;
+  }
+
+  /* Margin table of contents: only where there is room beside the column */
+  .toc {
+    display: none;
+  }
+  @media (min-width: 1240px) {
+    article {
+      position: relative;
+    }
+    .toc {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(100% + 3rem);
+      width: 13rem;
+    }
+    .toc-inner {
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100vh - 4rem);
+      overflow-y: auto;
+    }
+    .toc-label {
+      margin: 0 0 0.5rem;
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-left: 1px solid var(--line);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+    .toc li {
+      margin: 0;
+    }
+    .toc a {
+      display: block;
+      margin-left: -1px;
+      padding: 0.3rem 0 0.3rem 0.875rem;
+      border-left: 1px solid transparent;
+      color: var(--muted);
+    }
+    .toc a:hover {
+      color: var(--fg);
+    }
+    .toc a[aria-current] {
+      border-left-color: var(--accent);
+      color: var(--fg);
+    }
+    /* The margin version replaces the in-article list on wide screens */
+    .prose.has-toc :global(#table-of-contents),
+    .prose.has-toc :global(#table-of-contents + ul),
+    .prose.has-toc :global(#table-of-contents + ol) {
+      display: none;
+    }
   }
 
   .post-nav {
