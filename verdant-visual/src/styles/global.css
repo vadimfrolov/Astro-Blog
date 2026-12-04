@@ -131,6 +131,11 @@
 ::view-transition-new(root) {
 	animation-duration: 0.2s;
 }
+/* Post titles slide between the list and the heading with the site's easing */
+::view-transition-group(*) {
+	animation-duration: 0.3s;
+	animation-timing-function: var(--ease);
+}
 @media (prefers-reduced-motion: reduce) {
 	@view-transition {
 		navigation: none;
