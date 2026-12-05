@@ -123,7 +123,7 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via an inline view-transition-name). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
@@ -468,4 +468,10 @@ a:focus-visible .arrow-back {
 	clip-path: inset(50%);
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+/* Plain-text blocks in posts are mostly prompts and prose; wrap them instead of
+   hiding the end of the line behind a sideways scroll on phones. */
+.prose pre[data-language="plaintext"] > code {
+	white-space: pre-wrap;
 }

@@ -26,9 +26,12 @@
     });
   }
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  updateReadingProgress();
+  // Browsers with scroll-driven animations draw the bar in CSS, off the main thread.
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateReadingProgress();
+  }
 </script>
 
 <style>
@@ -47,5 +50,26 @@
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: 0 50%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    /* Timeline on its own selector: the minifier would otherwise fold it into the
+       animation shorthand, which browsers reject */
+    .reading-progress > .reading-progress-bar {
+      animation-timeline: scroll(root block);
+    }
+    .reading-progress-bar {
+      animation: reading-progress linear both;
+      /* Tied to scroll position, not time, so the reduced-motion override must not shorten it */
+      animation-duration: auto !important;
+    }
+    @keyframes reading-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
   }
 </style>
