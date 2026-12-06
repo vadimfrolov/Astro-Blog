@@ -26,7 +26,7 @@ experimental: {
 ### 3. **View Transitions** 
 - ✅ Native cross-document view transitions (no client router JS)
 - ✅ Animated navigation with fade effects
-- ✅ Post titles morph from the post list into the article heading
+- ✅ Post titles morph from the post list into the article heading (plain `view-transition-name`, no per-element inline CSS)
 
 ### 4. **Enhanced Navigation**
 - ✅ Active page highlighting in header

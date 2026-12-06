@@ -123,7 +123,7 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via view-transition-name). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
