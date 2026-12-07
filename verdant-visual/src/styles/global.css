@@ -27,6 +27,8 @@
 	--code-fg: #24292e;
 	/* Outline for near-black tiles (logo, About banner) so they don't melt into a dark page */
 	--ring-on-dark: transparent;
+	/* Photos and covers are tuned for white pages; take the glare off them in dark mode */
+	--img-filter: none;
 	color-scheme: light dark;
 }
 
@@ -46,6 +48,7 @@
 		--code-bg: #16161a;
 		--code-fg: #e1e4e8;
 		--ring-on-dark: var(--line-strong);
+		--img-filter: brightness(0.88) contrast(1.06);
 	}
 	/* Shiki renders both themes; switch to the dark token colours */
 	:root:not([data-theme="light"]) .astro-code,
@@ -68,6 +71,7 @@
 	--code-bg: #16161a;
 	--code-fg: #e1e4e8;
 	--ring-on-dark: var(--line-strong);
+	--img-filter: brightness(0.88) contrast(1.06);
 	color-scheme: dark;
 }
 :root[data-theme="dark"] .astro-code,
@@ -222,6 +226,7 @@ img {
 	max-width: 100%;
 	height: auto;
 	border-radius: var(--radius);
+	filter: var(--img-filter);
 }
 
 code {

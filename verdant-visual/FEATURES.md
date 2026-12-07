@@ -40,6 +40,7 @@ experimental: {
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
 - ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q75
+- ✅ Margin hover previews are fetched only when the reader first hovers or focuses a post list (no extra image requests on page load)
 
 ## 🚀 **Future Enhancements You Could Add**
 
@@ -69,6 +70,7 @@ experimental: {
 - ✅ Section headings show a `#` anchor on hover
 - ✅ Code blocks get a copy button
 - ✅ Posts show reading time and link to the newer and older post
+- ✅ Images are slightly dimmed in dark mode so bright covers don't glare
 - ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
 - ✅ Post lists show each post's description
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section

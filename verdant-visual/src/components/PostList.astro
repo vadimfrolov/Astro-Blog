@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from './FormattedDate.astro';
 
@@ -10,6 +10,19 @@ interface Props {
 
 const { posts, withYear = true } = Astro.props;
 const base = import.meta.env.BASE_URL;
+
+// Hover previews only exist on wide screens with a mouse, so their files are
+// not linked as src: the script below loads them the first time the list is hovered.
+const previews = new Map(
+	await Promise.all(
+		posts
+			.filter((post) => post.data.heroImage)
+			.map(async (post) => [
+				post.id,
+				await getImage({ src: post.data.heroImage!, width: 400, height: 250, format: 'webp' }),
+			] as const)
+	)
+);
 ---
 
 <ul class="post-list">
@@ -27,14 +40,14 @@ const base = import.meta.env.BASE_URL;
 						<FormattedDate date={post.data.pubDate} withYear={withYear} />
 					</span>
 				</a>
-				{post.data.heroImage && (
-					<Image
+				{previews.has(post.id) && (
+					<img
 						class="post-preview"
-						src={post.data.heroImage}
+						data-src={previews.get(post.id)!.src}
 						width={400}
 						height={250}
 						alt=""
-						loading="lazy"
+						decoding="async"
 						aria-hidden="true"
 					/>
 				)}
@@ -42,6 +55,24 @@ const base = import.meta.env.BASE_URL;
 		))
 	}
 </ul>
+
+<script>
+	// Fetch the margin previews once, on the first hover or keyboard focus of a list.
+	const wide = matchMedia('(min-width: 1240px) and (hover: hover)');
+	document.querySelectorAll<HTMLElement>('.post-list').forEach((list) => {
+		const load = () => {
+			if (!wide.matches) return;
+			list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
+				img.src = img.dataset.src!;
+				img.removeAttribute('data-src');
+			});
+			list.removeEventListener('pointerenter', load);
+			list.removeEventListener('focusin', load);
+		};
+		list.addEventListener('pointerenter', load);
+		list.addEventListener('focusin', load);
+	});
+</script>
 
 <style>
 	.post-list {
