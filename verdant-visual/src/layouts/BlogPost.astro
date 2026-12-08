@@ -30,13 +30,12 @@ const {
   newer,
   older,
 } = Astro.props;
-// Retina covers only when the source has the pixels; otherwise use what it has rather than upscale.
+// Width-based srcset so phones get a file sized to their screen instead of the 2x desktop cover.
+// Never list a width past the source: use what it has rather than upscale.
 const COVER_WIDTH = 680;
-const coverDensities = heroImage
-  ? [1, Math.min(2, Math.floor((heroImage.width / COVER_WIDTH) * 100) / 100)].filter(
-      (d, i, all) => all.indexOf(d) === i
-    )
-  : [1];
+const coverWidths = heroImage
+  ? [...new Set([400, COVER_WIDTH, 1020, 1360].map((w) => Math.min(w, heroImage.width)))]
+  : [];
 const showToc = toc.length >= 3;
 const base = import.meta.env.BASE_URL;
 ---
@@ -80,7 +79,8 @@ const base = import.meta.env.BASE_URL;
               src={heroImage}
               width={COVER_WIDTH}
               height={COVER_WIDTH / 2}
-              densities={coverDensities}
+              widths={coverWidths}
+              sizes={`(min-width: 720px) ${COVER_WIDTH}px, calc(100vw - 2.5rem)`}
               alt=""
               loading="eager"
               fetchpriority="high"

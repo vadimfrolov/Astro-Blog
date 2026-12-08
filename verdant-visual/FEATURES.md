@@ -40,6 +40,8 @@ experimental: {
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
 - ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q75
+- ✅ Post covers use a width-based srcset + sizes, so phones download a cover sized to their screen
+- ✅ Hover previews in post lists only download once the reader hovers or focuses the list
 
 ## 🚀 **Future Enhancements You Could Add**
 
@@ -70,7 +72,7 @@ experimental: {
 - ✅ Code blocks get a copy button
 - ✅ Posts show reading time and link to the newer and older post
 - ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
-- ✅ Post lists show each post's description
+- ✅ Post lists show each post's description; on phones the date moves under it so titles get the full width
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
 - ✅ RSS feed at /rss.xml, linked from the footer and the page head
 
