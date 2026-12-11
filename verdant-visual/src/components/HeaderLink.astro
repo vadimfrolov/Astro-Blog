@@ -25,6 +25,9 @@ const isActive =
 <style>
 	a {
 		position: relative;
+		/* Taller tap target without moving the text */
+		padding: 0.625rem 0;
+		margin: -0.625rem 0;
 		color: var(--muted);
 		font-size: 0.9375rem;
 	}
@@ -36,7 +39,7 @@ const isActive =
 		content: '';
 		position: absolute;
 		left: 50%;
-		bottom: -0.5rem;
+		bottom: 0.125rem;
 		width: 4px;
 		height: 4px;
 		background: var(--accent);
