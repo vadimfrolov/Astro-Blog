@@ -1,6 +1,6 @@
 ---
 title: 'Chrome DevTools MCP: Giving AI Assistants Eyes in the Browser'
-description: 'How Chrome DevTools Model Context Protocol transforms AI coding assistants from blind code generators into visual debugging partners'
+description: 'How Chrome DevTools Model Context Protocol transforms AI coding assistants from blind code generators into visual debugging partners.'
 pubDate: 'Oct 12 2025'
 heroImage: '../../assets/mcp-chrome.webp'
 ---

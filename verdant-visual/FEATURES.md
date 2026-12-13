@@ -34,12 +34,13 @@ experimental: {
 - ✅ Mobile-responsive design
 
 ### 5. **Image Optimization**
-- ✅ Remote image domains configured
 - ✅ WebP format by default
 - ✅ Lazy loading and responsive images
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
+- ✅ Fallback font is Arial resized to Atkinson's metrics, so the web-font swap doesn't shift the layout
+- ✅ Hover cover previews on wide screens only download once the pointer reaches the post list
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
-- ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q75
+- ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q65
 
 ## 🚀 **Future Enhancements You Could Add**
 
@@ -71,6 +72,7 @@ experimental: {
 - ✅ Posts show reading time and link to the newer and older post
 - ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
 - ✅ Post lists show each post's description
+- ✅ In-article tables of contents render as a compact numbered card
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
 - ✅ RSS feed at /rss.xml, linked from the footer and the page head
 

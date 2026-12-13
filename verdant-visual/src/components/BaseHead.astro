@@ -29,7 +29,7 @@ const socialImage = await getImage({
 	height: Math.round((socialWidth * 630) / 1200),
 	fit: 'cover',
 	format: 'jpg',
-	quality: 75,
+	quality: 65,
 });
 const socialImageURL = new URL(socialImage.src, Astro.site);
 ---

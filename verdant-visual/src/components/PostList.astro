@@ -98,8 +98,13 @@ const base = import.meta.env.BASE_URL;
 		display: none;
 	}
 	@media (min-width: 1240px) and (hover: hover) {
-		.post-preview {
+		/* Previews stay display:none, so their lazy images aren't fetched, until the pointer
+		   (or keyboard focus) enters the list; by the time a row is hovered its image is on the way. */
+		.post-list:hover .post-preview,
+		.post-list:focus-within .post-preview {
 			display: block;
+		}
+		.post-preview {
 			position: absolute;
 			top: 50%;
 			left: calc(100% + 2.5rem);
@@ -109,12 +114,21 @@ const base = import.meta.env.BASE_URL;
 			transform: translate(-6px, -50%) scale(0.97);
 			transition:
 				opacity 0.25s var(--ease),
-				transform 0.4s var(--ease);
+				transform 0.4s var(--ease),
+				display 0.4s allow-discrete;
 		}
 		.post-row:hover .post-preview,
 		.post-row:focus-within .post-preview {
 			opacity: 1;
 			transform: translate(0, -50%);
+		}
+		/* Still fade in when focus lands on a row straight from outside the list */
+		@starting-style {
+			.post-row:hover .post-preview,
+			.post-row:focus-within .post-preview {
+				opacity: 0;
+				transform: translate(-6px, -50%) scale(0.97);
+			}
 		}
 	}
 </style>
