@@ -1,6 +1,6 @@
 ---
 title: 'When AI Goes Wrong: Corporate Failures That Cost Millions'
-description: 'The AI Magic Tricks That Cost Big Companies Millions'
+description: "From a chatbot inventing refund policies to a drive-thru drowning in McNuggets: AI 'magic' that ended up costing big companies millions."
 pubDate: 'Nov 10 2025'
 heroImage: '../../assets/fail-burn-money-big-ai.webp'
 ---
