@@ -78,6 +78,7 @@ experimental: {
 
 ## 📱 **Mobile Experience**
 - ✅ Responsive design across all components
+- ✅ Header nav links have ~44px tap targets, and the brand stays on one line down to 320px wide
 - ✅ Touch-friendly interactions
 - ✅ Optimized for mobile performance
 
