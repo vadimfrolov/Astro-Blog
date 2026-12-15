@@ -71,7 +71,8 @@ experimental: {
 - ✅ Code blocks get a copy button
 - ✅ Posts show reading time and link to the newer and older post
 - ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
-- ✅ Post lists show each post's description
+- ✅ Post lists show each post's description; on phones the date sits above the title so titles use the full width
+- ✅ In dark mode, covers and article images are dimmed slightly so light illustrations don't glare
 - ✅ In-article tables of contents render as a compact numbered card
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
 - ✅ RSS feed at /rss.xml, linked from the footer and the page head

@@ -88,6 +88,21 @@ const base = import.meta.env.BASE_URL;
 		font-variant-numeric: tabular-nums;
 	}
 
+	/* Phones: the date moves above the title so titles and descriptions get the full width */
+	@media (max-width: 560px) {
+		.post-row a {
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+		.post-date {
+			order: -1;
+			font-size: 0.8125rem;
+		}
+		.post-desc {
+			margin-top: 0.125rem;
+		}
+	}
+
 	/* Focus the hovered row by quietly dimming its siblings */
 	.post-list:has(a:hover) a:not(:hover),
 	.post-list:has(a:focus-visible) a:not(:focus-visible) {
