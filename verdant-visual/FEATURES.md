@@ -41,6 +41,9 @@ experimental: {
 - ✅ Hover cover previews on wide screens only download once the pointer reaches the post list
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
 - ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q65
+- ✅ The site stylesheet (~3.5 kB gzipped) is inlined, so first paint doesn't wait on a separate CSS request
+- ✅ Real Atkinson italics, downloaded only by pages that set italic text
+- ✅ Covers and article images are dimmed slightly in dark mode (full brightness on hover)
 
 ## 🚀 **Future Enhancements You Could Add**
 
