@@ -145,13 +145,19 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading. Titles get a plain view-transition-name inline rather than
+   transition:name, which inlines ~2.4KB of animation CSS per post row into list pages.
+   Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
 	animation-duration: 0.2s;
+}
+::view-transition-group(*) {
+	animation-duration: 0.2s;
+	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 }
 @media (prefers-reduced-motion: reduce) {
 	@view-transition {
