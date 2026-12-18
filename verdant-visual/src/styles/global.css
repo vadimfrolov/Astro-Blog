@@ -459,7 +459,8 @@ a:focus-visible .arrow-back {
 	text-decoration: none;
 	opacity: 0;
 }
-.prose :is(h2, h3):hover .heading-anchor {
+.prose :is(h2, h3):hover .heading-anchor,
+.prose .heading-anchor:focus-visible {
 	opacity: 1;
 }
 .prose .heading-anchor:hover {
