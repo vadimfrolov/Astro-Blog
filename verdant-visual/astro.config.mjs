@@ -17,6 +17,11 @@ export default defineConfig({
 	},
 	// Keep HTML-aware whitespace handling (Astro 7 defaults to 'jsx')
 	compressHTML: true,
+	// The one stylesheet is ~3 kB gzipped; inlining it removes the only render-blocking
+	// request, so first paint no longer waits on a second round trip.
+	build: {
+		inlineStylesheets: 'always',
+	},
 	markdown: {
 		shikiConfig: {
 			themes: {
