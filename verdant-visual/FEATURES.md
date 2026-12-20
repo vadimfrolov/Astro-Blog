@@ -5,7 +5,7 @@
 ### 1. **Reading Progress Bar** 📊
 - ✅ Fixed top progress indicator
 - ✅ Smooth scroll-based animations
-- ✅ Throttled for performance
+- ✅ Drawn by a CSS scroll-driven animation off the main thread; a throttled scroll listener only in browsers without support
 - ✅ Thin accent line that stays out of the way
 - ✅ Shows reading progress on blog posts
 
@@ -26,7 +26,7 @@ experimental: {
 ### 3. **View Transitions** 
 - ✅ Native cross-document view transitions (no client router JS)
 - ✅ Animated navigation with fade effects
-- ✅ Post titles morph from the post list into the article heading
+- ✅ Post titles morph from the post list into the article heading (plain `view-transition-name`, so each list row adds no extra inline CSS)
 
 ### 4. **Enhanced Navigation**
 - ✅ Active page highlighting in header
