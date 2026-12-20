@@ -7,28 +7,32 @@
 </div>
 
 <script>
-  function updateReadingProgress() {
-    const bar = document.querySelector<HTMLElement>('.reading-progress-bar');
-    if (!bar) return;
+  // Browsers with scroll-driven animations draw the bar in CSS, off the main thread;
+  // only the rest need a scroll listener.
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    const updateReadingProgress = () => {
+      const bar = document.querySelector<HTMLElement>('.reading-progress-bar');
+      if (!bar) return;
 
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-    bar.style.transform = `scaleX(${progress})`;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      bar.style.transform = `scaleX(${progress})`;
+    };
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateReadingProgress();
+        ticking = false;
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateReadingProgress();
   }
-
-  let ticking = false;
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateReadingProgress();
-      ticking = false;
-    });
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-  updateReadingProgress();
 </script>
 
 <style>
@@ -47,5 +51,20 @@
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: 0 50%;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .reading-progress-bar {
+      /* Longhands on purpose: the minifier would fold a full set into an `animation`
+         shorthand carrying the timeline, which browsers don't all accept yet. */
+      animation-name: reading-progress;
+      animation-timing-function: linear;
+      animation-timeline: scroll(root block);
+    }
+    @keyframes reading-progress {
+      to {
+        transform: scaleX(1);
+      }
+    }
   }
 </style>

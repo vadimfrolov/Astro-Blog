@@ -149,12 +149,16 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via an inline view-transition-name). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
+	animation-duration: 0.2s;
+}
+/* Title morphs (view-transition-name set inline on post titles) match the page fade */
+::view-transition-group(*) {
 	animation-duration: 0.2s;
 }
 @media (prefers-reduced-motion: reduce) {
