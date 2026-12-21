@@ -71,6 +71,7 @@ experimental: {
 - ✅ Code blocks get a copy button
 - ✅ Posts show reading time and link to the newer and older post
 - ✅ Dark mode follows the system setting, with a header toggle that remembers the reader's choice
+- ✅ In dark mode, covers and article images are toned down slightly so bright illustrations don't glare
 - ✅ Post lists show each post's description
 - ✅ In-article tables of contents render as a compact numbered card
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
