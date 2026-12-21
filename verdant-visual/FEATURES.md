@@ -37,6 +37,7 @@ experimental: {
 - ✅ WebP format by default
 - ✅ Lazy loading and responsive images
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
+- ✅ Real italic and bold-italic faces, fetched only by pages that contain italic text
 - ✅ Fallback font is Arial resized to Atkinson's metrics, so the web-font swap doesn't shift the layout
 - ✅ Hover cover previews on wide screens only download once the pointer reaches the post list
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
