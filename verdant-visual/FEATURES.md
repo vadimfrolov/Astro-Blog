@@ -39,6 +39,9 @@ experimental: {
 - ✅ Self-hosted WOFF2 fonts split into latin / latin-ext subsets, hashed for long-term caching
 - ✅ Fallback font is Arial resized to Atkinson's metrics, so the web-font swap doesn't shift the layout
 - ✅ Hover cover previews on wide screens only download once the pointer reaches the post list
+- ✅ The one stylesheet is inlined, so first paint needs no extra round trip
+- ✅ Covers use a width-based srcset, so each screen gets a file sized to it
+- ✅ Internal links end in a slash, so GitHub Pages doesn't redirect them
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
 - ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q65
 
@@ -75,11 +78,15 @@ experimental: {
 - ✅ Post lists show each post's description
 - ✅ In-article tables of contents render as a compact numbered card
 - ✅ Long posts get a sticky "On this page" table of contents in the margin on wide screens, highlighting the current section
+- ✅ Styled 404 page with recent posts
 - ✅ RSS feed at /rss.xml, linked from the footer and the page head
 
 ## 📱 **Mobile Experience**
 - ✅ Responsive design across all components
 - ✅ Touch-friendly interactions
+- ✅ 40px+ tap targets in the header; the brand stays on one line down to 320px
+- ✅ Post lists put the date above the title so titles use the full width
+- ✅ Plain-text code blocks (prompts) wrap instead of scrolling sideways
 - ✅ Optimized for mobile performance
 
 ## 🎯 **SEO & Accessibility**
