@@ -23,7 +23,7 @@ const posts = (await getCollection('blog'))
 	</head>
 	<body>
 		<Header />
-		<main id="main" transition:animate="fade">
+		<main id="main">
 			<section class="intro">
 				<div class="avatar-wrap" data-tilt>
 					<Image
@@ -40,13 +40,13 @@ const posts = (await getCollection('blog'))
 				<p class="bio">
 					I'm a software developer living in <b>Berlin</b>, Germany, with my dog. I write this blog and share insights on web development, coding tips, and anything I find important to talk about.
 				</p>
-				<a class="more" href={`${base}/about`}>More about me <span class="arrow" aria-hidden="true">→</span></a>
+				<a class="more" href={`${base}/about/`}>More about me <span class="arrow" aria-hidden="true">→</span></a>
 			</section>
 
 			<section class="latest" aria-labelledby="latest-title">
 				<div class="section-head">
 					<h2 id="latest-title" class="label">Latest posts</h2>
-					<a class="more" href={`${base}/blog`}>All posts <span class="arrow" aria-hidden="true">→</span></a>
+					<a class="more" href={`${base}/blog/`}>All posts <span class="arrow" aria-hidden="true">→</span></a>
 				</div>
 				<PostList posts={posts} />
 			</section>

@@ -54,13 +54,13 @@ const base = import.meta.env.BASE_URL;
   <body>
     <ReadingProgress />
     <Header />
-    <main id="main" transition:animate="fade">
+    <main id="main">
       <article>
         <header class="post-header">
-          <a class="back" href={`${base}/blog`}>
+          <a class="back" href={`${base}/blog/`}>
             <span class="arrow arrow-back" aria-hidden="true">←</span> Blog
           </a>
-          <h1 transition:name={postId ? `blog-title-${postId}` : undefined}>{title}</h1>
+          <h1 style={postId ? `view-transition-name: blog-title-${postId}` : undefined}>{title}</h1>
           <p class="meta">
             <FormattedDate date={pubDate} />
             {readingTime && <span>{readingTime} min read</span>}
@@ -316,7 +316,9 @@ const base = import.meta.env.BASE_URL;
     /* The margin version replaces the in-article list on wide screens */
     .prose.has-toc :global(#table-of-contents),
     .prose.has-toc :global(#table-of-contents + ul),
-    .prose.has-toc :global(#table-of-contents + ol) {
+    .prose.has-toc :global(#table-of-contents + ol),
+    /* ...and so does the divider after it, which would otherwise double up with the one before */
+    .prose.has-toc :global(hr + #table-of-contents + :is(ul, ol) + hr) {
       display: none;
     }
   }

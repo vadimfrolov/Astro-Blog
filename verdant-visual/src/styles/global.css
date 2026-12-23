@@ -145,7 +145,8 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (matching view-transition-name, set inline rather than with
+   transition:name, which adds ~2KB of client-router CSS per element). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
@@ -384,7 +385,7 @@ a:focus-visible .arrow-back {
 	border-bottom: 0;
 	border-radius: var(--radius) var(--radius) 0 0;
 	background: var(--bg-soft);
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-weight: 400;
 	letter-spacing: 0;
@@ -406,19 +407,33 @@ a:focus-visible .arrow-back {
 	counter-reset: toc;
 }
 .prose #table-of-contents + :is(ul, ol) > li {
-	display: flex;
-	gap: 0.625rem;
+	position: relative;
 	margin: 0;
-	padding: 0.3rem 0;
+	padding: 0.3rem 0 0.3rem 1.75rem;
 	counter-increment: toc;
 }
 .prose #table-of-contents + :is(ul, ol) > li::before {
 	content: counter(toc, decimal-leading-zero);
-	flex: none;
-	color: var(--muted);
+	position: absolute;
+	left: 0;
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.75;
+}
+/* Subsections stack under their section, a step quieter */
+.prose #table-of-contents + :is(ul, ol) :is(ul, ol) {
+	margin: 0.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+.prose #table-of-contents + :is(ul, ol) li li {
+	margin: 0;
+	padding: 0.2rem 0;
+}
+.prose #table-of-contents + :is(ul, ol) li li a {
+	color: var(--text);
 }
 .prose #table-of-contents + :is(ul, ol) a {
 	text-decoration: none;
