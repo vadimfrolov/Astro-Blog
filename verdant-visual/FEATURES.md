@@ -40,7 +40,8 @@ experimental: {
 - ✅ Fallback font is Arial resized to Atkinson's metrics, so the web-font swap doesn't shift the layout
 - ✅ Hover cover previews on wide screens only download once the pointer reaches the post list
 - ✅ Links are prefetched on hover/focus (phones don't download pages that just scroll past)
-- ✅ Retina covers never upscale past the source; link-preview images are 1200x630 JPEG at q65
+- ✅ CSS is inlined, so first paint needs no extra render-blocking request
+- ✅ Covers offer several widths, so phones fetch smaller files; they never upscale past the source; link-preview images are 1200x630 JPEG at q65
 
 ## 🚀 **Future Enhancements You Could Add**
 

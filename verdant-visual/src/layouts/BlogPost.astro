@@ -30,13 +30,12 @@ const {
   newer,
   older,
 } = Astro.props;
-// Retina covers only when the source has the pixels; otherwise use what it has rather than upscale.
+// Let the browser pick a cover by its real on-screen width: phones get a smaller file than desktops.
+// Capped at the original's width so covers are never upscaled.
 const COVER_WIDTH = 680;
-const coverDensities = heroImage
-  ? [1, Math.min(2, Math.floor((heroImage.width / COVER_WIDTH) * 100) / 100)].filter(
-      (d, i, all) => all.indexOf(d) === i
-    )
-  : [1];
+const coverWidths = heroImage
+  ? [...new Set([480, COVER_WIDTH, 1020, 1360].map((w) => Math.min(w, heroImage.width)))]
+  : [];
 const showToc = toc.length >= 3;
 const base = import.meta.env.BASE_URL;
 ---
@@ -57,7 +56,7 @@ const base = import.meta.env.BASE_URL;
     <main id="main" transition:animate="fade">
       <article>
         <header class="post-header">
-          <a class="back" href={`${base}/blog`}>
+          <a class="back" href={`${base}/blog/`}>
             <span class="arrow arrow-back" aria-hidden="true">←</span> Blog
           </a>
           <h1 transition:name={postId ? `blog-title-${postId}` : undefined}>{title}</h1>
@@ -80,7 +79,8 @@ const base = import.meta.env.BASE_URL;
               src={heroImage}
               width={COVER_WIDTH}
               height={COVER_WIDTH / 2}
-              densities={coverDensities}
+              widths={coverWidths}
+              sizes={`(max-width: ${COVER_WIDTH + 40}px) calc(100vw - 2.5rem), ${COVER_WIDTH}px`}
               alt=""
               loading="eager"
               fetchpriority="high"
@@ -254,8 +254,7 @@ const base = import.meta.env.BASE_URL;
     display: block;
     width: 100%;
     height: auto;
-    /* The 2x source is capped at the original's width, so its ratio can drift
-       from 2:1 on retina screens; lock the frame so every cover matches. */
+    /* Rounded candidate sizes can drift slightly from 2:1; lock the frame so every cover matches. */
     aspect-ratio: 2 / 1;
     object-fit: cover;
     margin-bottom: 2.75rem;

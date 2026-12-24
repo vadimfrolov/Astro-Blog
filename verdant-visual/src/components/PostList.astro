@@ -94,6 +94,18 @@ const base = import.meta.env.BASE_URL;
 		opacity: 0.4;
 	}
 
+	/* On phones the date sits above the title, so the text gets the full column width */
+	@media (max-width: 560px) {
+		.post-row a {
+			flex-direction: column-reverse;
+			align-items: stretch;
+			gap: 0.125rem;
+		}
+		.post-date {
+			font-size: 0.8125rem;
+		}
+	}
+
 	.post-preview {
 		display: none;
 	}

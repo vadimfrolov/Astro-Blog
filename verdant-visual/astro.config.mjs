@@ -9,6 +9,10 @@ export default defineConfig({
 	site: 'https://vadimfrolov.github.io',
 	base: '/Astro-Blog',
 	integrations: [mdx(), sitemap()],
+	// All CSS is ~3.5 kB gzipped: inlining it saves a render-blocking round trip on every first visit.
+	build: {
+		inlineStylesheets: 'always',
+	},
 	// Prefetch on hover/focus: navigation still feels instant on desktop,
 	// while phones no longer download every page that scrolls past.
 	prefetch: {
