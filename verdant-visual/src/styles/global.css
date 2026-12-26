@@ -145,7 +145,8 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via matching view-transition-name styles;
+   Astro's transition:* directives would add several KB of client-router fallback CSS per page). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
@@ -384,7 +385,7 @@ a:focus-visible .arrow-back {
 	border-bottom: 0;
 	border-radius: var(--radius) var(--radius) 0 0;
 	background: var(--bg-soft);
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-weight: 400;
 	letter-spacing: 0;
@@ -415,7 +416,7 @@ a:focus-visible .arrow-back {
 .prose #table-of-contents + :is(ul, ol) > li::before {
 	content: counter(toc, decimal-leading-zero);
 	flex: none;
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.75;

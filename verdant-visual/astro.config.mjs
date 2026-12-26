@@ -15,6 +15,8 @@ export default defineConfig({
 		prefetchAll: true,
 		defaultStrategy: 'hover',
 	},
+	// The whole stylesheet is ~3.5 KB compressed: inlining it saves a render-blocking request
+	build: { inlineStylesheets: 'always' },
 	// Keep HTML-aware whitespace handling (Astro 7 defaults to 'jsx')
 	compressHTML: true,
 	markdown: {
