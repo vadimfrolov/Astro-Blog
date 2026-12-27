@@ -316,7 +316,9 @@ const base = import.meta.env.BASE_URL;
     /* The margin version replaces the in-article list on wide screens */
     .prose.has-toc :global(#table-of-contents),
     .prose.has-toc :global(#table-of-contents + ul),
-    .prose.has-toc :global(#table-of-contents + ol) {
+    .prose.has-toc :global(#table-of-contents + ol),
+    /* ...and so does the divider after it, which would otherwise double up with the one before */
+    .prose.has-toc :global(hr + #table-of-contents + :is(ul, ol) + hr) {
       display: none;
     }
   }
