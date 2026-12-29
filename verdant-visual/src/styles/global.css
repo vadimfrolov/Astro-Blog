@@ -384,7 +384,7 @@ a:focus-visible .arrow-back {
 	border-bottom: 0;
 	border-radius: var(--radius) var(--radius) 0 0;
 	background: var(--bg-soft);
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-weight: 400;
 	letter-spacing: 0;
@@ -415,7 +415,7 @@ a:focus-visible .arrow-back {
 .prose #table-of-contents + :is(ul, ol) > li::before {
 	content: counter(toc, decimal-leading-zero);
 	flex: none;
-	color: var(--muted);
+	color: var(--text);
 	font-size: 0.8125rem;
 	font-variant-numeric: tabular-nums;
 	line-height: 1.75;
