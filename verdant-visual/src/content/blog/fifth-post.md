@@ -1,13 +1,13 @@
 ---
 title: 'Hybrid intelligence: The New Operating System of Society'
-description: 'Exploring how LLM and agents evolved from a technological tool to a fundamental societal, economic, and cultural operating system that is reshaping our world.'
+description: 'Exploring how LLMs and agents evolved from a technological tool to a fundamental societal, economic, and cultural operating system that is reshaping our world.'
 pubDate: 'Nov 26 2025'
 heroImage: '../../assets/fifth-post.webp'
 ---
 
-LLM and AI Agents has moved far beyond being a niche technological tools; it is now an **societal, economic, and cultural operating system**. Its impact is redefining the very structure of work, the nature of human life, and the idea of global digitalization.
+LLMs and AI agents have moved far beyond being niche technological tools; they are now a **societal, economic, and cultural operating system**. Their impact is redefining the very structure of work, the nature of human life, and the idea of global digitalization.
 
-ChatGPT have more than 1b daily users, WhatsApp have 2.3. What does it mean?
+ChatGPT has more than 1 billion daily users, WhatsApp has 2.3 billion. What does it mean?
 
 -----
 
