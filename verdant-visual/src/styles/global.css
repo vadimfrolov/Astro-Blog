@@ -145,7 +145,8 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via a shared view-transition-name). Browsers without support just navigate.
+   Plain CSS on purpose: Astro's transition:* directives inline about 2.4 kB of styles per element. */
 @view-transition {
 	navigation: auto;
 }
@@ -406,11 +407,24 @@ a:focus-visible .arrow-back {
 	counter-reset: toc;
 }
 .prose #table-of-contents + :is(ul, ol) > li {
-	display: flex;
-	gap: 0.625rem;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 0.625rem;
 	margin: 0;
 	padding: 0.3rem 0;
 	counter-increment: toc;
+}
+/* Subsections sit under their parent's title, not beside it */
+.prose #table-of-contents + :is(ul, ol) > li > :is(ul, ol) {
+	grid-column: 2;
+	margin: 0.3rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+.prose #table-of-contents + :is(ul, ol) > li > :is(ul, ol) > li {
+	margin: 0;
+	padding: 0.2rem 0;
 }
 .prose #table-of-contents + :is(ul, ol) > li::before {
 	content: counter(toc, decimal-leading-zero);
@@ -471,6 +485,14 @@ a:focus-visible .arrow-back {
 }
 .prose .code-block pre {
 	margin: 0;
+}
+/* Untagged blocks hold prose-like prompts: wrap them, and keep the text clear of the copy button */
+.prose .code-block pre[data-language="plaintext"] {
+	padding-right: 4.5rem;
+}
+.prose pre[data-language="plaintext"] > code {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
 }
 .prose .copy-button {
 	position: absolute;
