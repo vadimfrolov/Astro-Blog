@@ -145,7 +145,8 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (matching inline view-transition-name; Astro's transition:* directives would
+   inline ~2.4 KB of client-router CSS per element). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
@@ -405,12 +406,25 @@ a:focus-visible .arrow-back {
 	line-height: 1.45;
 	counter-reset: toc;
 }
+/* Number in the first column, link and any nested list stacked in the second */
 .prose #table-of-contents + :is(ul, ol) > li {
-	display: flex;
-	gap: 0.625rem;
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: 0.625rem;
 	margin: 0;
 	padding: 0.3rem 0;
 	counter-increment: toc;
+}
+.prose #table-of-contents + :is(ul, ol) > li > :is(ul, ol) {
+	grid-column: 2;
+	margin: 0.25rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: 0.875rem;
+}
+.prose #table-of-contents + :is(ul, ol) > li li {
+	margin: 0;
+	padding: 0.2rem 0;
 }
 .prose #table-of-contents + :is(ul, ol) > li::before {
 	content: counter(toc, decimal-leading-zero);
@@ -464,6 +478,14 @@ a:focus-visible .arrow-back {
 }
 .prose .heading-anchor:hover {
 	color: var(--accent);
+}
+/* Plain-text blocks (prompts, sentences) wrap instead of scrolling sideways; code keeps its lines.
+   The right padding keeps the text clear of the copy button. */
+.prose pre[data-language="plaintext"] {
+	padding-right: 4.75rem;
+}
+.prose pre[data-language="plaintext"] > code {
+	white-space: pre-wrap;
 }
 .prose .code-block {
 	position: relative;
