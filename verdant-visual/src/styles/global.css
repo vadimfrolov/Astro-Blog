@@ -445,8 +445,10 @@ a:focus-visible .arrow-back {
 	display: block;
 	margin: 2em 0;
 }
+/* rem, not em: the script moves this margin to a wrapper with a larger font size, and the two must match
+   or every code block nudges the text below it */
 .prose pre {
-	margin: 1.75em 0;
+	margin: 1.75rem 0;
 }
 .prose table {
 	margin: 1.75em 0;
@@ -481,13 +483,13 @@ a:focus-visible .arrow-back {
 }
 .prose .code-block {
 	position: relative;
-	margin: 1.75em 0;
+	margin: 1.75rem 0;
 }
 .prose .code-block pre {
 	margin: 0;
 }
 /* Untagged blocks hold prose-like prompts: wrap them, and keep the text clear of the copy button */
-.prose .code-block pre[data-language="plaintext"] {
+.prose pre[data-language="plaintext"] {
 	padding-right: 4.5rem;
 }
 .prose pre[data-language="plaintext"] > code {
