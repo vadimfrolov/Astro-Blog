@@ -145,7 +145,8 @@
 }
 
 /* Native cross-page transitions: a short cross-fade, and post titles morph from the list
-   into the article heading (via transition:name). Browsers without support just navigate. */
+   into the article heading (via view-transition-name, set inline rather than with Astro's transition:*
+   directives, which add about 2KB of CSS to the page per element). Browsers without support just navigate. */
 @view-transition {
 	navigation: auto;
 }
@@ -471,6 +472,13 @@ a:focus-visible .arrow-back {
 }
 .prose .code-block pre {
 	margin: 0;
+}
+/* Plain-text blocks are prompts, not code: wrap them, and keep the text clear of the copy button */
+.prose pre[data-language="plaintext"] {
+	padding-right: 4.5rem;
+}
+.prose pre[data-language="plaintext"] > code {
+	white-space: pre-wrap;
 }
 .prose .copy-button {
 	position: absolute;
